@@ -1,0 +1,214 @@
+:root{--red:#ac0000;--deep:#7c0000;--yellow:#ffc400;--ink:#1d1a1a;--mute:#5a5454;--line:#dcd8d8;--soft:#f4f2f2;--edge:max(5vw,16px,calc(50vw - 620px));color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--red)}
+p{margin:0 0 1em;max-width:66ch}
+h1,h2,h3{font-family:"League Spartan",Figtree,sans-serif;line-height:1.06;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(36px,4.4vw,58px);font-weight:800}
+h2{font-size:clamp(30px,3.4vw,44px);font-weight:800}
+h3{font-size:24px;font-weight:700;letter-spacing:0}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.band{padding:clamp(48px,6vw,88px) var(--edge)}
+.red{background:var(--red);color:#fff}
+.red a:not(.btn){color:#fff}
+.soft{background:var(--soft)}
+.dark{background:var(--ink);color:#fff}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:99}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px max(3vw,16px,calc(50vw - 680px))}
+.logo{flex:none}
+.logo img{width:212px}
+#nav>ul{display:flex;margin:0;padding:0;list-style:none}
+#nav li{position:relative;display:flex;align-items:center}
+#nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px;padding:12px 2px 12px 9px;white-space:nowrap}
+#nav a:hover,#nav a[aria-current]{color:var(--red)}
+#nav>ul>li>a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+#nav button{border:0;background:none;width:22px;height:44px;padding:0;cursor:pointer;color:inherit}
+#nav button svg{width:11px;margin:auto}
+#nav ul ul{display:none;position:absolute;top:100%;left:0;background:#fff;list-style:none;padding:10px;margin:0;min-width:270px;box-shadow:0 14px 34px #0003;border-top:4px solid var(--red)}
+#nav>ul>li:nth-last-child(-n+3)>ul{left:auto;right:0}
+#nav ul ul a{display:block;width:100%;padding:9px 12px;font-weight:500}
+#nav ul ul a:hover{background:var(--soft)}
+#nav li.open>ul{display:block}
+.menu{display:none}
+@media(hover:hover) and (min-width:1181px){#nav li:hover>ul{display:block}}
+
+/* buttons */
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:6px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 17px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn.y:hover{background:#ffd84d;border-color:#ffd84d}
+.btn.o{background:none;color:var(--red)}
+.btn.o:hover{background:var(--red);color:#fff}
+.red .btn.o,.dark .btn.o,.hero .btn.o{border-color:#fff;color:#fff}
+.red .btn.o:hover,.dark .btn.o:hover,.hero .btn.o:hover{background:#fff;color:var(--red)}
+
+/* hero: copy on the left, picture bleeds to the right edge */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--red);color:#fff}
+.hero>div{padding:clamp(40px,5vw,84px) clamp(24px,4vw,64px) clamp(40px,5vw,84px) var(--edge);align-self:center}
+.hero p{font-size:19px;margin:0}
+.hero>img,.hero>svg{width:100%;height:100%;min-height:400px;max-height:660px;object-fit:cover}
+.hero.home>img{min-height:540px}
+.shops{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}
+.shops>div{padding:22px clamp(16px,4vw,64px);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between}
+.shops>div:first-child{padding-left:var(--edge);border-right:1px solid #4a4444}
+.shops>div:last-child{padding-right:var(--edge)}
+.shops b{font:700 21px/1.2 "League Spartan",sans-serif}
+.shops a{color:var(--yellow);font-weight:700;text-decoration:none;padding:8px 0}
+
+/* content */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,76px);align-items:center}
+.split>img{width:100%;border-radius:8px;aspect-ratio:4/3;object-fit:cover}
+.flip>:first-child{order:2}
+.links{list-style:none;margin:20px 0 0;padding:0}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600}
+.links a::after{content:"→";color:var(--red)}
+.links a:hover{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,56px)}
+.two>div>svg{width:100%;border-radius:8px;margin-bottom:26px}
+.brands{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;list-style:none;margin:26px 0;padding:0}
+.brands a{font:800 clamp(25px,2.8vw,38px) "League Spartan",sans-serif;text-decoration:none;display:block;padding:8px 0}
+.brands a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(28px,5vw,76px);margin-top:34px}
+.why p{margin:0}
+.rate{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.big{font:800 clamp(84px,11vw,140px)/.85 "League Spartan",sans-serif;color:var(--red)}
+.stars{color:#b97f00;font-size:26px;letter-spacing:3px}
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,70px);align-items:center;padding-block:34px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0;padding-bottom:0}
+.item:first-child{padding-top:0}
+.item>svg{background:var(--soft);border-radius:8px;width:100%}
+.item p:last-child{margin:0}
+.list>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:10px 40px;padding:26px 0;border-top:1px solid var(--line);align-items:center}
+.list>div.n{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.list h2,.list h3,.list p{margin:0}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.steps li{background:var(--soft);padding:5px 12px;border-radius:4px;font-size:16px}
+.gal{display:grid;grid-template-columns:3fr 2fr;gap:22px 16px;margin-top:28px}
+.gal figure{margin:0}
+.gal img{width:100%;height:340px;object-fit:cover;border-radius:8px}
+.gal figure:first-child{grid-column:1/-1}
+.gal figure:first-child img{height:clamp(260px,44vw,600px)}
+figcaption{font-size:15px;color:var(--mute);padding-top:8px}
+
+/* enquiry form */
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form>*{grid-column:1/-1}
+form>.h{grid-column:auto}
+label{display:block;font-weight:600}
+input,select,textarea{width:100%;margin-top:6px;min-height:50px;padding:11px 13px;border:1.5px solid #8c8585;border-radius:6px;font:16px Figtree,sans-serif;background:#fff;color:var(--ink)}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:10px}
+legend{font-weight:600;margin-bottom:6px;padding:0}
+fieldset label{flex:1;position:relative}
+fieldset input{position:absolute;opacity:0;width:1px;min-height:0}
+fieldset span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:8px;border:2px solid #8c8585;border-radius:6px;cursor:pointer}
+fieldset :checked+span{background:var(--red);border-color:var(--red);color:#fff}
+fieldset :focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.note{font-size:15px;color:var(--mute);margin:0}
+.tel{font:800 32px/1.4 "League Spartan",sans-serif}
+iframe{border:0;width:100%;height:440px;display:block}
+
+footer{background:var(--ink);color:#e9e5e5;font-size:16px}
+.foot{display:grid;grid-template-columns:5fr 3fr 4fr;gap:40px}
+footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-block;padding:6px 0;text-decoration:none}
+footer li a:hover{text-decoration:underline}
+.foot img{width:270px;margin-bottom:20px}
+footer.band{padding-bottom:16px}
+.by{display:flex;align-items:baseline;justify-content:center;gap:7px;margin:36px 0 0;font-size:18px;line-height:1.4;max-width:none}
+.by a{padding:10px;margin:-10px} /* bigger tap area, same look */
+.by img{display:inline;vertical-align:baseline;width:66px;height:auto;position:relative;top:4px} /* lines the logo letters up with the text */
+footer h2{font-size:21px;margin-bottom:10px;letter-spacing:0}
+.copy{margin:40px 0 0;padding-top:18px;border-top:1px solid #4a4444;font-size:14.5px;max-width:none}
+.bar{display:none}
+
+@media(max-width:1180px){
+  .menu{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid var(--red);border-radius:6px;background:#fff;color:var(--red);font:700 16px Figtree,sans-serif;cursor:pointer}
+  #nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;max-height:calc(100dvh - 68px);overflow:auto;padding:8px max(3vw,16px) 90px;box-shadow:0 20px 30px #0003}
+  #nav.open{display:block}
+  #nav>ul{display:block}
+  #nav li{flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  #nav li li{border:0}
+  #nav a{flex:1;padding:13px 4px;font-size:17px;white-space:normal}
+  #nav button{width:48px;height:50px}
+  #nav ul ul{position:static;width:100%;box-shadow:none;border:0;padding:0 0 10px 12px}
+}
+@media(max-width:820px){
+  .hero,.split,.two,.rate,.why,.item,.foot{grid-template-columns:minmax(0,1fr)}
+  .hero>div{padding:38px max(5vw,16px)}
+  .hero>img,.hero>svg,.hero.home>img{min-height:0;height:auto;max-height:420px}
+  .flip>:first-child{order:0}
+  .brands{display:grid;grid-template-columns:repeat(2,1fr)}
+  .list>div,.list>div.n{grid-template-columns:minmax(0,1fr)}
+  .list .btn{justify-self:start}
+  .bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:15;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+  .bar a{color:#fff;text-align:center;padding:15px 4px;font-weight:700;text-decoration:none}
+  .bar a:last-child{background:var(--yellow);color:var(--ink)}
+  body{padding-bottom:56px}
+}
+@media(max-width:560px){
+  .shops{grid-template-columns:1fr}
+  .shops>div,.shops>div:first-child{padding:14px max(5vw,16px);border-right:0;border-bottom:1px solid #4a4444}
+  .logo img{width:176px}
+  .gal{grid-template-columns:1fr}
+  .gal img{height:auto}
+  form>.h{grid-column:1/-1}
+  .hero .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* photo crops, row alignment and the closing band */
+.split>img[src*="wall"]{aspect-ratio:1380/700}
+.hero>img[src*="wall"]{object-position:22% 50%}
+.gal figure:first-child img{object-position:50% 12%}
+.dark+*,main:has(>.dark:last-child)+footer{border-top:1px solid #4a4444}
+@media(min-width:821px){
+  .list>div:not(.n){grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(90px,max-content)}
+  .list>div:not(.n):has(>h2){grid-template-columns:minmax(0,4fr) minmax(0,4fr) 230px}.list>div:has(>h2) .btn{width:100%}
+}
+.shops>div{display:grid;grid-template-columns:1fr auto;gap:0 20px}
+.shops b{grid-row:1}.shops span{grid-row:2}.shops a{grid-area:1/2/3/3;font-size:20px}
+
+/* photos and brand logos */
+.two>div>img{width:100%;border-radius:8px;margin-bottom:26px;aspect-ratio:4/3;object-fit:cover}
+.item>img{width:100%;border-radius:8px;aspect-ratio:4/3;object-fit:cover}
+.list>div>img{width:100%;border-radius:8px;aspect-ratio:4/3;object-fit:cover}
+.logo-tile{display:flex;align-items:center;justify-content:center;gap:10px;height:92px;padding:16px 20px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.logo-tile img{width:auto;max-height:100%;max-width:100%;object-fit:contain}
+.logo-tile.exide{background:#f52000}.logo-tile.amaron{background:#92c83e}.logo-tile.massimo{background:#1d1a1a}.logo-tile.luminous{background:#1d1a1a;color:#fff}
+.logo-tile b{font:700 21px "League Spartan",sans-serif}.logo-tile.luminous img{height:40px}
+.brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.brands a{padding:0}.brands a:hover .logo-tile{outline:3px solid var(--yellow)}
+.credits{padding-left:20px}.credits li{margin-bottom:10px;overflow-wrap:anywhere}
+@media(min-width:821px){
+  .list.pk>div:not(.n){grid-template-columns:230px minmax(0,3fr) minmax(0,5fr) max-content;gap:10px 32px}
+  .list.sv>div:not(.n){grid-template-columns:270px minmax(0,3fr) minmax(0,5fr);gap:10px 40px}
+  .list.br>div:not(.n):has(>h2){grid-template-columns:200px minmax(0,3fr) minmax(0,4fr) 230px;gap:10px 36px}
+}
+@media(max-width:1100px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.list>div>img{max-width:480px}.list .logo-tile{width:200px}}
+@media(max-width:560px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* oils */
+.hero>img.fit{object-fit:contain;background:#fff;padding:24px}
+.jump{display:flex;gap:6px 28px;flex-wrap:wrap;background:var(--ink);padding:12px var(--edge)}
+.jump a{color:#fff;font-weight:600;text-decoration:none;padding:9px 0}.jump a:hover{color:var(--yellow)}
+.oilband{padding-bottom:0}.oilband:has(+.soft){padding-bottom:clamp(48px,6vw,88px)}
+.oils{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:40px 28px}
+.oils li{display:flex;flex-direction:column;align-items:flex-start}
+.oils img{width:100%;margin-bottom:12px}
+.oils h3{margin:0 0 4px}.oils b{color:var(--red);font-size:18px}.oils p{margin:4px 0 0}
+.oils a{font-weight:700;padding:10px 0;margin-top:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfc9c9}
+.logo-tile.isoil{padding:12px 16px}
+@media(max-width:1000px){#industrial .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.oils{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.oils{gap:30px 16px}.oils h3{font-size:20px}.oils b{font-size:16px}.oils p{font-size:15px}#industrial .two>div{overflow-x:auto}#industrial table{min-width:520px}table{font-size:14px}.jump{gap:0 22px}}
+@media(max-width:380px){.oils{grid-template-columns:minmax(0,1fr)}}
